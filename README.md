@@ -33,126 +33,77 @@ PHPの基礎学習を終えた学習者が、
 
 ## 開発環境のセットアップ
 
-### 1. リポジトリを clone
+### 1. リポジトリの準備
+
+この課題では、公開リポジトリをForkして個人リポジトリを作成します。
+
+1. GitHub上で元のリポジトリをForkする
+2. 自分のアカウントにForkされたリポジトリが作成される
+3. 個人リポジトリをcloneする
 
 ```bash
-git clone <このリポジトリのURL>
+git clone <あなたのForkしたリポジトリのURL>
 cd <リポジトリ名>
 ```
+- 詳細は `docs/manual/リポジトリの準備.md` を参照してください
 
-### 2. `.env` ファイルの作成
+### 1-1. レビュアーの設定
 
-```bash
-cp .env.example .env
-```
+Pull Requestのレビューを受けるため、個人リポジトリにコラボレーターとしてレビュアーを招待します。
 
-※ 基本的に編集は不要です（Sail のデフォルト設定を使用します）。
+- リポジトリの設定 → Collaborators から招待する
+- 詳細は `docs/manual/レビュアーの設定` を参照してください
 
-### 3. 依存関係のインストール（Sail）
+### 2. 元リポジトリとの同期（推奨）
 
-```bash
-docker run --rm \
-  -u "$(id -u):$(id -g)" \
-  -v "$(pwd):/var/www/html" \
-  -w /var/www/html \
-  laravelsail/php82-composer:latest \
-  composer install
-```
+元のリポジトリに更新があった場合、個人リポジトリを同期する必要があります。
 
-### 4. Sail 起動
+**推奨方法：GitHubのSync forkボタンを使用**
 
-```bash
-./vendor/bin/sail up -d
-```
+1. 個人リポジトリのページを開く
+2. 「Sync fork」ボタンをクリック
+3. 「Update branch」をクリック
 
-### 5. アプリケーションキー生成
+コマンドが苦手な方は、この方法を推奨します。
 
-```bash
-./vendor/bin/sail artisan key:generate
-```
+詳細な手順は `docs/manual/元リポジトリとの同期.md` を参照してください。
 
-### 6. マイグレーション実行
+### 3. ローカル環境のセットアップ
 
-```bash
-./vendor/bin/sail artisan migrate
-```
-
-### 7. Sail コマンドのエイリアス設定（推奨）
-
-毎回 `./vendor/bin/sail` と入力するのは大変なので、
-以下のエイリアス設定を行ってください。
-
-```bash
-alias sail='./vendor/bin/sail'
-```
-
-設定後、シェルを再読み込みします。
-
-```bash
-source ~/.zshrc
-# または
-source ~/.bashrc
-```
-
-以降、この README では `sail` コマンドを使用します。
-
-### 8. ブラウザで確認
-
-http://localhost
-
-Laravel の画面が表示されれば、環境構築は完了です。
+ローカル環境のセットアップ手順は、`docs/manual/ローカル環境セットアップ.md` を参照してください。
 
 ## 課題の進め方
 
 ### 基本ルール
 
-- Issue 単位で作業を進めます
-- Issue 1つにつき ブランチ1つ
+- TODOファイル単位で作業を進めます
+- 課題1つにつき ブランチ1つ
 - 作業完了後は Pull Request を作成 してください
 
 ### 開発フロー
 
-1. Issue を確認する
-2. Issue 用のブランチを作成する
-3. 実装を行う
+1. `docs/todo/` 配下のTODOファイルを確認する
+2. 課題用のブランチを作成する
+3. 実装を行う（完了した項目にチェックを入れる）
 4. Pull Request を作成する
 5. レビュー内容を確認し、必要に応じて修正する
-6. Issue をクローズする
+6. すべてのチェックボックスが完了したら、次の課題に進む
 
-## 参考資料
+詳細は `docs/manual/課題管理運用ルール.md` を参照してください。
 
-プロジェクトに関する参考資料やドキュメントは `docs/` ディレクトリに配置されています。
+## 参考資料・マニュアル
 
-- Pull Request の書き方など、開発に役立つ資料を確認できます
-- 必要に応じて参照してください
+プロジェクトに関する参考資料やマニュアルは `docs/` ディレクトリに配置されています。
 
-## よく使う Sail コマンド
+- `docs/todo/`: 課題チケット（TODOリスト）を管理
+- `docs/manual/`: 運用ルールやマニュアル
+  - ローカル環境セットアップ手順
+  - リポジトリの同期方法
+  - レビュアーの設定方法
+  - etc...
 
-```bash
-# Sail 起動
-sail up -d
+詳細は各マニュアルファイルを参照してください。
 
-# Sail 停止
-sail down
-
-# マイグレーション
-sail artisan migrate
-
-# マイグレーション再実行
-sail artisan migrate:fresh
-
-# モデル作成
-sail artisan make:model Recipe
-
-# コントローラ作成
-sail artisan make:controller RecipeController --resource
-
-# ルート確認
-sail artisan route:list
-
-# tinker 起動
-sail artisan tinker
-```
 
 ## アプリ仕様（要点）
 
